@@ -246,7 +246,7 @@
       </div>
     </div>
 
-    <form id="destaquesForm" action="https://formspree.io/f/meakodvg" method="POST">
+    <form id="destaquesForm" action="https://formspree.io" method="POST" novalidate>
 
       <!-- ETAPA 1: Apresentação -->
       <div class="step active" data-step="1">
@@ -257,7 +257,7 @@
         <p>Participe, indique seus favoritos e ajude a celebrar quem faz parte dessa história!</p>
 
         <div class="buttons">
-          <button type="button" class="btn-primary" onclick="nextStep()">Começar</button>
+          <button type="button" class="btn-primary" id="btnStart">Começar</button>
         </div>
       </div>
 
@@ -268,14 +268,14 @@
 
         <div class="field-group">
           <label class="question-label" for="nome">Nome completo</label>
-          <input type="text" id="nome" name="Nome_Completo" placeholder="Digite seu nome completo" required>
+          <input type="text" id="nome" name="Nome_Completo" placeholder="Digite seu nome completo">
         </div>
 
         <div class="field-group">
           <label class="question-label">Qual segue-me você fez?</label>
           <div class="options-grid">
             <div class="option-item">
-              <input type="radio" id="sm1" name="Segue_Me" value="I" required>
+              <input type="radio" id="sm1" name="Segue_Me" value="I">
               <label for="sm1">I</label>
             </div>
             <div class="option-item">
@@ -312,8 +312,8 @@
         <div class="error-msg" id="errorStep2">Por favor, preencha seu nome e selecione qual Segue-me você fez.</div>
 
         <div class="buttons">
-          <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
-          <button type="button" class="btn-primary" onclick="validateStep2()">Próximo</button>
+          <button type="button" class="btn-secondary" data-action="prev">Voltar</button>
+          <button type="button" class="btn-primary" id="btnStep2">Próximo</button>
         </div>
       </div>
 
@@ -323,15 +323,15 @@
         <div class="field-group">
           <label class="question-label" for="p1">Melhor MEME</label>
           <div class="textarea-wrapper">
-            <textarea class="limit-box" id="p1" name="1_Melhor_MEME" rows="3" placeholder="Digite aqui..." required></textarea>
+            <textarea class="limit-box" id="p1" name="1_Melhor_MEME" rows="3" placeholder="Digite aqui..."></textarea>
             <div class="counter-info" id="count-p1">Linha 1/3 • Máx. 20 caracteres por linha</div>
           </div>
         </div>
         <div class="error-msg" id="errorStep3">Por favor, preencha sua indicação antes de continuar.</div>
 
         <div class="buttons">
-          <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
-          <button type="button" class="btn-primary" onclick="validateTextStep(3, 'p1', 'errorStep3')">Próximo</button>
+          <button type="button" class="btn-secondary" data-action="prev">Voltar</button>
+          <button type="button" class="btn-primary" data-next-text="p1" data-error="errorStep3">Próximo</button>
         </div>
       </div>
 
@@ -341,7 +341,7 @@
         <div class="field-group">
           <label class="question-label" for="p2">Seguidor mais engraçado</label>
           <div class="textarea-wrapper">
-            <textarea class="limit-box" id="p2" name="2_Seguidor_Mais_Engracado" rows="3" placeholder="Digite aqui..." required></textarea>
+            <textarea class="limit-box" id="p2" name="2_Seguidor_Mais_Engracado" rows="3" placeholder="Digite aqui..."></textarea>
             <div class="counter-info" id="count-p2">Linha 1/3 • Máx. 20 caracteres por linha</div>
           </div>
         </div>
