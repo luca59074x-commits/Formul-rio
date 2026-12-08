@@ -264,7 +264,82 @@
     </div>
   </div>
 
-  <script>
+    <script>
+    var TOTAL_ETAPAS = 6;
+    var MAX_LINHAS = 3;
+    var MAX_CARACTERES = 20;
+
     function irPara(numero) {
       for (var i = 1; i <= 7; i++) {
         var el = document.getElementById('step-' + i);
+        if (el) el.classList.remove('active');
+      }
+      document.getElementById('step-' + numero).classList.add('active');
+
+      var wrapper = document.getElementById('progressWrapper');
+      if (numero > TOTAL_ETAPAS) {
+        wrapper.style.display = 'none';
+        return;
+      }
+      wrapper.style.display = 'block';
+      var pct = Math.round((numero / TOTAL_ETAPAS) * 100);
+      document.getElementById('stepLabel').textContent = 'Etapa ' + numero + ' de ' + TOTAL_ETAPAS;
+      document.getElementById('stepPercent').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function validarEtapa2() {
+      var nome = document.getElementById('nome').value.trim();
+      var sm = document.querySelector('input[name="sm"]:checked');
+      if (!nome || !sm) {
+        document.getElementById('err-2').style.display = 'block';
+        return;
+      }
+      document.getElementById('err-2').style.display = 'none';
+      irPara(3);
+    }
+
+    function limitarTexto(campo, contadorId) {
+      var linhas = campo.value.split('\n').slice(0, MAX_LINHAS);
+      for (var i = 0; i < linhas.length; i++) {
+        linhas[i] = linhas[i].slice(0, MAX_CARACTERES);
+      }
+      var novo = linhas.join('\n');
+      if (campo.value !== novo) campo.value = novo;
+      document.getElementById(contadorId).textContent =
+        'Linha ' + linhas.length + '/' + MAX_LINHAS + ' • Máx. ' + MAX_CARACTERES + ' caracteres por linha';
+    }
+
+    function validarTexto(campoId, erroId, proxima) {
+      var valor = document.getElementById(campoId).value.trim();
+      if (!valor) {
+        document.getElementById(erroId).style.display = 'block';
+        return;
+      }
+      document.getElementById(erroId).style.display = 'none';
+      irPara(proxima);
+    }
+
+    function enviarFormulario() {
+      var valor = document.getElementById('p4').value.trim();
+      if (!valor) {
+        document.getElementById('err-6').style.display = 'block';
+        return;
+      }
+      document.getElementById('err-6').style.display = 'none';
+
+      var dados = {
+        nome: document.getElementById('nome').value.trim(),
+        segueme: document.querySelector('input[name="sm"]:checked').value,
+        melhorMeme: document.getElementById('p1').value.trim(),
+        seguidorEngracado: document.getElementById('p2').value.trim(),
+        casalDoAno: document.getElementById('p3').value.trim(),
+        duplaInseparavel: valor
+      };
+      console.log(dados); // aqui você conecta o envio real (ver nota abaixo)
+
+      irPara(7);
+    }
+  </script>
+</body>
+</html>
