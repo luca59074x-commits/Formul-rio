@@ -5,24 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Destaques do ano - 2026</title>
   <style>
-    :root {
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -30,24 +17,20 @@
       margin: 0;
       padding: 16px;
     }
-
     .container {
-      background: var(--card);
+      background: #ffffff;
       width: 100%;
       max-width: 500px;
       border-radius: 16px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
       padding: 28px 24px;
     }
-
-    .progress-wrapper {
-      margin-bottom: 24px;
-    }
+    .progress-wrapper { margin-bottom: 24px; }
     .progress-info {
       display: flex;
       justify-content: space-between;
       font-size: 0.8rem;
-      color: var(--muted);
+      color: #64748b;
       margin-bottom: 6px;
       font-weight: 600;
     }
@@ -59,35 +42,20 @@
     }
     .progress-fill {
       height: 100%;
-      background: var(--primary);
-      width: 16.6%;
+      background: #2563eb;
+      width: 17%;
       transition: width 0.3s ease;
     }
-
-    .step {
-      display: none;
-      animation: fadeIn 0.25s ease;
-    }
-    .step.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    .step { display: none; }
+    .step.active { display: block; }
     h1, h2 {
       margin-top: 0;
       margin-bottom: 14px;
       font-weight: 800;
       color: #0f172a;
-      line-height: 1.25;
     }
-
     h1 { font-size: 1.6rem; }
     h2 { font-size: 1.35rem; }
-
     p {
       line-height: 1.6;
       color: #334155;
@@ -95,77 +63,41 @@
       margin-bottom: 14px;
       font-size: 0.98rem;
     }
-
-    .field-group {
-      margin-bottom: 20px;
-    }
-
+    .field-group { margin-bottom: 20px; }
     label.question-label {
       display: block;
       font-weight: 700;
       margin-bottom: 8px;
       color: #0f172a;
-      font-size: 1rem;
     }
-
     input[type="text"] {
       width: 100%;
       padding: 12px;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       font-size: 1rem;
-      outline: none;
-      transition: border-color 0.2s;
     }
-
-    input[type="text"]:focus,
-    textarea:focus {
-      border-color: var(--primary);
-    }
-
     .options-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
-
-    .option-item {
-      position: relative;
-    }
-
-    .option-item input[type="radio"] {
-      position: absolute;
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
+    .option-item input[type="radio"] { display: none; }
     .option-item label {
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 10px 6px;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
-      user-select: none;
-      background: #fff;
     }
-
     .option-item input[type="radio"]:checked + label {
-      background: var(--primary);
+      background: #2563eb;
       color: #fff;
-      border-color: var(--primary);
+      border-color: #2563eb;
     }
-
-    .textarea-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
     textarea.limit-box {
       width: 100%;
       max-width: 260px;
@@ -173,19 +105,17 @@
       font-size: 16px;
       line-height: 1.5;
       padding: 10px 12px;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       resize: none;
       overflow: hidden;
       background: #f8fafc;
     }
-
     .counter-info {
       font-size: 0.82rem;
-      color: var(--muted);
+      color: #64748b;
       margin-top: 6px;
     }
-
     .error-msg {
       color: #dc2626;
       font-size: 0.85rem;
@@ -193,13 +123,11 @@
       margin-top: 8px;
       display: none;
     }
-
     .buttons {
       display: flex;
       gap: 10px;
       margin-top: 24px;
     }
-
     button {
       flex: 1;
       padding: 13px 18px;
@@ -208,29 +136,10 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s;
     }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #334155;
-    }
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
-
-    .success-screen {
-      text-align: center;
-      padding: 16px 0;
-    }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .success-screen { text-align: center; padding: 16px 0; }
   </style>
 </head>
 <body>
@@ -246,105 +155,116 @@
       </div>
     </div>
 
-    <form id="destaquesForm" action="https://formspree.io" method="POST" novalidate>
+    <!-- ETAPA 1 -->
+    <div class="step active" id="step-1">
+      <h1><strong>Destaques do ano - 2026</strong></h1>
+      <p>Todo ano é marcado por pessoas, momentos e histórias que fazem a diferença no nosso movimento!</p>
+      <p>Chegou a hora de reconhecer aqueles que se destacaram, fizeram acontecer e deixaram sua marca ao longo dessa caminhada.</p>
+      <p>Este formulário é o espaço para você indicar os nomes que merecem estar entre os destaques do ano, nas diferentes categorias do nosso movimento.</p>
+      <p>Participe, indique seus favoritos e ajude a celebrar quem faz parte dessa história!</p>
+      <div class="buttons">
+        <button type="button" class="btn-primary" onclick="irPara(2)">Começar</button>
+      </div>
+    </div>
 
-      <!-- ETAPA 1: Apresentação -->
-      <div class="step active" data-step="1">
-        <h1><strong>Destaques do ano - 2026</strong></h1>
-        <p>Todo ano é marcado por pessoas, momentos e histórias que fazem a diferença no nosso movimento!</p>
-        <p>Chegou a hora de reconhecer aqueles que se destacaram, fizeram acontecer e deixaram sua marca ao longo dessa caminhada.</p>
-        <p>Este formulário é o espaço para você indicar os nomes que merecem estar entre os destaques do ano, nas diferentes categorias do nosso movimento.</p>
-        <p>Participe, indique seus favoritos e ajude a celebrar quem faz parte dessa história!</p>
-
-        <div class="buttons">
-          <button type="button" class="btn-primary" id="btnStart">Começar</button>
+    <!-- ETAPA 2 -->
+    <div class="step" id="step-2">
+      <h2><strong>Quem é você seguidor?</strong></h2>
+      <p>Preencha seus dados para que possamos identificar você e registrar sua participação nas indicações.</p>
+      <div class="field-group">
+        <label class="question-label" for="nome">Nome completo</label>
+        <input type="text" id="nome" placeholder="Digite seu nome completo">
+      </div>
+      <div class="field-group">
+        <label class="question-label">Qual segue-me você fez?</label>
+        <div class="options-grid">
+          <div class="option-item"><input type="radio" id="sm1" name="sm" value="I"><label for="sm1">I</label></div>
+          <div class="option-item"><input type="radio" id="sm2" name="sm" value="II"><label for="sm2">II</label></div>
+          <div class="option-item"><input type="radio" id="sm3" name="sm" value="III"><label for="sm3">III</label></div>
+          <div class="option-item"><input type="radio" id="sm4" name="sm" value="IV"><label for="sm4">IV</label></div>
+          <div class="option-item"><input type="radio" id="sm5" name="sm" value="V"><label for="sm5">V</label></div>
+          <div class="option-item"><input type="radio" id="sm6" name="sm" value="VI"><label for="sm6">VI</label></div>
+          <div class="option-item"><input type="radio" id="sm7" name="sm" value="VII"><label for="sm7">VII</label></div>
+          <div class="option-item"><input type="radio" id="sm8" name="sm" value="VIII"><label for="sm8">VIII</label></div>
         </div>
       </div>
-
-      <!-- ETAPA 2: Identificação -->
-      <div class="step" data-step="2">
-        <h2><strong>Quem é você seguidor?</strong></h2>
-        <p>Preencha seus dados para que possamos identificar você e registrar sua participação nas indicações.</p>
-
-        <div class="field-group">
-          <label class="question-label" for="nome">Nome completo</label>
-          <input type="text" id="nome" name="Nome_Completo" placeholder="Digite seu nome completo">
-        </div>
-
-        <div class="field-group">
-          <label class="question-label">Qual segue-me você fez?</label>
-          <div class="options-grid">
-            <div class="option-item">
-              <input type="radio" id="sm1" name="Segue_Me" value="I">
-              <label for="sm1">I</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" id="sm2" name="Segue_Me" value="II">
-              <label for="sm2">II</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" id="sm3" name="Segue_Me" value="III">
-              <label for="sm3">III</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" id="sm4" name="Segue_Me" value="IV">
-              <label for="sm4">IV</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" id="sm5" name="Segue_Me" value="V">
-              <label for="sm5">V</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" id="sm6" name="Segue_Me" value="VI">
-              <label for="sm6">VI</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" id="sm7" name="Segue_Me" value="VII">
-              <label for="sm7">VII</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" id="sm8" name="Segue_Me" value="VIII">
-              <label for="sm8">VIII</label>
-            </div>
-          </div>
-        </div>
-
-        <div class="error-msg" id="errorStep2">Por favor, preencha seu nome e selecione qual Segue-me você fez.</div>
-
-        <div class="buttons">
-          <button type="button" class="btn-secondary" data-action="prev">Voltar</button>
-          <button type="button" class="btn-primary" id="btnStep2">Próximo</button>
-        </div>
+      <div class="error-msg" id="err-2">Preencha seu nome e selecione qual Segue-me você fez.</div>
+      <div class="buttons">
+        <button type="button" class="btn-secondary" onclick="irPara(1)">Voltar</button>
+        <button type="button" class="btn-primary" onclick="validarEtapa2()">Próximo</button>
       </div>
+    </div>
 
-      <!-- ETAPA 3: Pergunta 1 -->
-      <div class="step" data-step="3">
-        <h2><strong>Categoria 1 de 4</strong></h2>
-        <div class="field-group">
-          <label class="question-label" for="p1">Melhor MEME</label>
-          <div class="textarea-wrapper">
-            <textarea class="limit-box" id="p1" name="1_Melhor_MEME" rows="3" placeholder="Digite aqui..."></textarea>
-            <div class="counter-info" id="count-p1">Linha 1/3 • Máx. 20 caracteres por linha</div>
-          </div>
-        </div>
-        <div class="error-msg" id="errorStep3">Por favor, preencha sua indicação antes de continuar.</div>
-
-        <div class="buttons">
-          <button type="button" class="btn-secondary" data-action="prev">Voltar</button>
-          <button type="button" class="btn-primary" data-next-text="p1" data-error="errorStep3">Próximo</button>
-        </div>
+    <!-- ETAPA 3 -->
+    <div class="step" id="step-3">
+      <h2><strong>Categoria 1 de 4</strong></h2>
+      <div class="field-group">
+        <label class="question-label" for="p1">Melhor MEME</label>
+        <textarea class="limit-box" id="p1" rows="3" placeholder="Digite aqui..." oninput="limitarTexto(this, 'c1')"></textarea>
+        <div class="counter-info" id="c1">Linha 1/3 • Máx. 20 caracteres por linha</div>
       </div>
+      <div class="error-msg" id="err-3">Preencha sua indicação antes de continuar.</div>
+      <div class="buttons">
+        <button type="button" class="btn-secondary" onclick="irPara(2)">Voltar</button>
+        <button type="button" class="btn-primary" onclick="validarTexto('p1', 'err-3', 4)">Próximo</button>
+      </div>
+    </div>
 
-      <!-- ETAPA 4: Pergunta 2 -->
-      <div class="step" data-step="4">
-        <h2><strong>Categoria 2 de 4</strong></h2>
-        <div class="field-group">
-          <label class="question-label" for="p2">Seguidor mais engraçado</label>
-          <div class="textarea-wrapper">
-            <textarea class="limit-box" id="p2" name="2_Seguidor_Mais_Engracado" rows="3" placeholder="Digite aqui..."></textarea>
-            <div class="counter-info" id="count-p2">Linha 1/3 • Máx. 20 caracteres por linha</div>
-          </div>
-        </div>
-        <div class="error-msg" id="errorStep4">Por favor, preencha sua indicação antes de continuar.</div>
+    <!-- ETAPA 4 -->
+    <div class="step" id="step-4">
+      <h2><strong>Categoria 2 de 4</strong></h2>
+      <div class="field-group">
+        <label class="question-label" for="p2">Seguidor mais engraçado</label>
+        <textarea class="limit-box" id="p2" rows="3" placeholder="Digite aqui..." oninput="limitarTexto(this, 'c2')"></textarea>
+        <div class="counter-info" id="c2">Linha 1/3 • Máx. 20 caracteres por linha</div>
+      </div>
+      <div class="error-msg" id="err-4">Preencha sua indicação antes de continuar.</div>
+      <div class="buttons">
+        <button type="button" class="btn-secondary" onclick="irPara(3)">Voltar</button>
+        <button type="button" class="btn-primary" onclick="validarTexto('p2', 'err-4', 5)">Próximo</button>
+      </div>
+    </div>
 
-        <div class="buttons">
+    <!-- ETAPA 5 -->
+    <div class="step" id="step-5">
+      <h2><strong>Categoria 3 de 4</strong></h2>
+      <div class="field-group">
+        <label class="question-label" for="p3">Casal do ano</label>
+        <textarea class="limit-box" id="p3" rows="3" placeholder="Digite aqui..." oninput="limitarTexto(this, 'c3')"></textarea>
+        <div class="counter-info" id="c3">Linha 1/3 • Máx. 20 caracteres por linha</div>
+      </div>
+      <div class="error-msg" id="err-5">Preencha sua indicação antes de continuar.</div>
+      <div class="buttons">
+        <button type="button" class="btn-secondary" onclick="irPara(4)">Voltar</button>
+        <button type="button" class="btn-primary" onclick="validarTexto('p3', 'err-5', 6)">Próximo</button>
+      </div>
+    </div>
+
+    <!-- ETAPA 6 -->
+    <div class="step" id="step-6">
+      <h2><strong>Categoria 4 de 4</strong></h2>
+      <div class="field-group">
+        <label class="question-label" for="p4">Dupla inseparável</label>
+        <textarea class="limit-box" id="p4" rows="3" placeholder="Digite aqui..." oninput="limitarTexto(this, 'c4')"></textarea>
+        <div class="counter-info" id="c4">Linha 1/3 • Máx. 20 caracteres por linha</div>
+      </div>
+      <div class="error-msg" id="err-6">Preencha sua indicação antes de enviar.</div>
+      <div class="buttons">
+        <button type="button" class="btn-secondary" onclick="irPara(5)">Voltar</button>
+        <button type="button" class="btn-primary" id="btnEnviar" onclick="enviarFormulario()">Enviar indicações</button>
+      </div>
+    </div>
+
+    <!-- TELA FINAL -->
+    <div class="step" id="step-7">
+      <div class="success-screen">
+        <h2><strong>Indicações enviadas! 🎉</strong></h2>
+        <p>Obrigado por participar dos <strong>Destaques do ano - 2026</strong>. Suas respostas foram registradas com sucesso!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function irPara(numero) {
+      for (var i = 1; i <= 7; i++) {
+        var el = document.getElementById('step-' + i);
