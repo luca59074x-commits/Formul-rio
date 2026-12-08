@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de Resposta</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 450px;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: #222;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #444;
+    }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      font-size: 16px;
+      line-height: 1.4;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      resize: none; /* Impede esticar a caixa */
+      overflow: hidden; /* Remove barra de rolagem */
+    }
+    .aviso {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 6px;
+      margin-bottom: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Envie sua resposta</h2>
+    
+    <!-- Troque SEU_LINK_AQUI pelo endpoint gerado no Formspree -->
+    <form action="https://formspree.io" method="POST">
+      <label for="resposta">Sua mensagem (máximo de 3 linhas):</label>
+      <textarea id="resposta" name="resposta" rows="3" required placeholder="Digite aqui..."></textarea>
+      <div class="aviso" id="contador">Linha 1 de 3</div>
+      
+      <button type="submit">Enviar resposta</button>
+    </form>
+  </div>
+
+  <script>
+    const textarea = document.getElementById('resposta');
+    const contador = document.getElementById('contador');
+    const MAX_LINHAS = 3;
+
+    // Mede a altura real de 1 linha para travar exatamente em 3 linhas visuais
+    function limitarLinhas() {
+      const style = window.getComputedStyle(textarea);
+      const lineHeight = parseFloat(style.lineHeight);
+      const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      const maxHeight = (lineHeight * MAX_LINHAS) + padding + 2;
+
+      // Enquanto o texto passar de 3 linhas (por Enter ou quebra automática), apaga o último caractere
+      while (textarea.scrollHeight > maxHeight && textarea.value.length > 0) {
+        textarea.value = textarea.value.slice(0, -1);
+      }
+
+      // Calcula quantas linhas estão ocupadas no momento
+      const linhasAtuais = Math.min(
+        MAX_LINHAS,
+        Math.max(1, Math.round((textarea.scrollHeight - padding) / lineHeight))
+      );
+      contador.textContent = `Linha ${linhasAtuais} de ${MAX_LINHAS}`;
+    }
+
+    textarea.addEventListener('input', limitarLinhas);
+  </script>
+
+</body>
+</html>
